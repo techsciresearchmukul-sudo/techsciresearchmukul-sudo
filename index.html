@@ -127,6 +127,49 @@ body.still #fox3d{opacity:.92!important}
 body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animation-play-state:running!important}
 #motion,#scene-switch{display:none!important}
 @media(max-width:600px){#fox-companion{width:148px;height:124px;animation-duration:30s!important}}
+
+/* VERIFIED MOBILE FIX — bring the animated fox clearly into view */
+#fox-companion{
+  z-index:80!important;
+  width:190px!important;height:160px!important;
+  bottom:132px!important;
+  animation:foxJourneyVerified 22s linear infinite!important;
+  filter:drop-shadow(0 0 20px #48bdff88) drop-shadow(0 12px 20px #000b)!important;
+  pointer-events:none!important;overflow:visible!important
+}
+#fox3d{
+  z-index:8!important;opacity:1!important;
+  filter:drop-shadow(0 0 18px #45baff88)!important
+}
+#fox-gif{
+  z-index:5!important;opacity:.34!important;
+  mix-blend-mode:screen!important;
+  filter:drop-shadow(0 0 20px #43baffbb)!important
+}
+.fox-aura{z-index:1!important;inset:8px!important;background:radial-gradient(ellipse,#48baff55 0%,#8b72ff22 48%,transparent 74%)!important;filter:blur(22px)!important}
+.fox-hud{z-index:81!important;bottom:292px!important;left:12px!important}
+.activity-toast{z-index:82!important;bottom:14px!important;right:12px!important}
+.cine-progress{z-index:2000!important}
+@keyframes foxJourneyVerified{
+  0%{left:-200px;bottom:132px;transform:scaleX(1) rotate(0)}
+  18%{left:12vw;bottom:170px;transform:scaleX(1) rotate(-3deg)}
+  38%{left:calc(100vw - 200px);bottom:132px;transform:scaleX(1) rotate(0)}
+  41%{left:calc(100vw - 200px);bottom:132px;transform:scaleX(-1) rotate(0)}
+  57%{left:calc(100vw - 200px);bottom:34vh;transform:scaleX(-1) rotate(3deg)}
+  74%{left:42vw;bottom:26vh;transform:scaleX(-1) rotate(-2deg)}
+  77%{left:42vw;bottom:26vh;transform:scaleX(1) rotate(0)}
+  92%{left:-200px;bottom:132px;transform:scaleX(1) rotate(0)}
+  100%{left:-200px;bottom:132px;transform:scaleX(1) rotate(0)}
+}
+@media(max-width:600px){
+  #fox-companion{width:148px!important;height:124px!important;bottom:116px!important;animation-duration:19s!important}
+  #fox3d{opacity:1!important}
+  #fox-gif{opacity:.26!important}
+  .fox-hud{left:8px!important;bottom:246px!important;font-size:8px!important}
+  .activity-toast{right:8px!important;bottom:8px!important;max-width:142px!important;font-size:9px!important}
+  .cine-grid{opacity:.32!important}
+}
+
 </style>
 </head>
 <body>
