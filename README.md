@@ -59,7 +59,7 @@ My work brings together traditional search optimization and emerging AI-driven d
 <img src="https://img.shields.io/badge/Ahrefs-FF6B35?style=flat-square&logo=ahrefs&logoColor=white" alt="Ahrefs"/>
 <img src="https://img.shields.io/badge/WordPress-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress"/>
 <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
-<img src="https://img.shields.io/badge/APIs-111827?style=flat-square&logo= fastapi&logoColor=white" alt="APIs"/>
+<img src="https://img.shields.io/badge/APIs-111827?style=flat-square&logo=fastapi&logoColor=white" alt="APIs"/>
 
 </div>
 
@@ -95,7 +95,7 @@ An automation workflow project exploring GitHub Actions and publishing integrati
 
 <br/>
 
-<img src="https://streak-stats.demolab.com?user=techsciresearchmukul-sudo&hide_border=true&background=050816&ring= D4AF37&fire=55C2FF&currStreakLabel=55C2FF&sideLabels=E6EDF3&dates=9AA4B2" alt="GitHub contribution streak"/>
+<img src="https://streak-stats.demolab.com?user=techsciresearchmukul-sudo&hide_border=true&background=050816&ring=D4AF37&fire=55C2FF&currStreakLabel=55C2FF&sideLabels=E6EDF3&dates=9AA4B2" alt="GitHub contribution streak"/>
 
 <br/>
 
