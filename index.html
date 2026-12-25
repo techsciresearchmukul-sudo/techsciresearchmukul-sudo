@@ -61,6 +61,17 @@ body.cine-active a:hover~.cine-cursor{width:38px;height:38px}
 @media(pointer:fine){.cine-cursor{display:block}}
 body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animation-play-state:paused!important}
 
+
+/* Real-time WebGL fox companion */
+#fox-companion{width:180px;height:150px;left:0;bottom:8px}
+#fox3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fox-svg{display:block}
+body.webgl-ready .fox-svg{display:none}
+#motion{left:auto;right:72px;bottom:72px}
+#scene-switch{left:auto;right:72px;bottom:18px;border-color:#eac77866;color:#f4d89b}
+.top{right:16px;bottom:18px}
+@media(max-width:600px){#fox-companion{width:128px;height:112px;left:-5px;bottom:7px}.fox-hud{bottom:116px}#motion{right:64px;bottom:66px;padding:8px 10px}#scene-switch{right:64px;bottom:14px;padding:8px 10px}.top{right:10px;bottom:14px}}
+
 </style>
 </head>
 <body>
@@ -68,8 +79,8 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
 <div class="cine-loader" id="cine-loader"><div class="loader-core"><span>MT</span></div><div class="loader-caption">INITIALIZING DIGITAL UNIVERSE</div></div>
 <canvas id="particlefield"></canvas><div class="cine-grid"></div><div class="cine-progress" id="cine-progress"></div><div class="cine-cursor" id="cine-cursor"></div>
 <div class="floating-orb" style="top:24%;left:8%"></div><div class="floating-orb" style="top:67%;right:12%;animation-delay:-3s"></div>
-<div id="fox-companion" aria-label="Animated fox companion">
-<div class="fox-aura"></div>
+<div id="fox-companion" aria-label="Animated 3D fox companion">
+<div class="fox-aura"></div><canvas id="fox3d" aria-label="Interactive 3D fox animation"></canvas>
 <svg class="fox-svg" viewBox="0 0 160 125" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0a0"/><stop offset=".42" stop-color="#e98c42"/><stop offset="1" stop-color="#8f3d27"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1d7"/><stop offset="1" stop-color="#d5a77b"/></linearGradient><linearGradient id="shineFox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <ellipse cx="80" cy="111" rx="49" ry="7" fill="#42aaff" opacity=".2"/>
@@ -100,7 +111,7 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
 <section class="section" id="projects"><div class="wrap reveal"><div class="sectionhead"><small>03 / SELECTED BUILDS</small><h2>Ideas turned into projects.</h2><p>Exploring automation, market intelligence and publishing systems through practical builds.</p></div><div class="grid"><article class="card project"><div class="ico">◈</div><h3>Market Research Reports</h3><p>SEO-focused market research content and publishing workflows.</p><a href="https://github.com/techsciresearchmukul-sudo/Market-Research-Reports" target="_blank" rel="noreferrer">View repository ↗</a></article><article class="card project"><div class="ico">⬡</div><h3>Market Research LLM</h3><p>Concept for crawling report pages and extracting market intelligence such as size, CAGR and key players.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">⟳</div><h3>Automated Publishing</h3><p>GitHub Actions-powered publishing experiments and content automation.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">▤</div><h3>Chemicals Market Reports</h3><p>Market research publishing projects focused on the chemicals sector.</p><a href="https://github.com/techsciresearchmukul-sudo/Chemicals-Market-Research-Reports" target="_blank" rel="noreferrer">View repository ↗</a></article><article class="card project"><div class="ico">⌘</div><h3>SEO Experiments</h3><p>Practical explorations across technical SEO, search visibility and structured content.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">✦</div><h3>More in the Lab</h3><p>New ideas, experiments and tools are continuously being developed.</p><a href="https://github.com/techsciresearchmukul-sudo?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></article></div></div></section>
 <section class="section" id="contact"><div class="wrap reveal"><div class="contact"><div class="eyebrow">04 / LET'S CONNECT</div><h2>Have a growth challenge?</h2><p>Let's connect and explore what's possible with search, AI and automation.</p><div class="actions" style="justify-content:center"><a class="primary" href="https://www.linkedin.com/in/mukul-tiwari-alwar-raj/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a class="ghost" href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Follow on GitHub ↗</a></div></div></div></section>
 </main><footer class="footer">© <span id="year"></span> Mukul Tiwari · Designed for the next era of search.</footer>
-<button class="top" id="top" aria-label="Back to top">↑</button><button class="sound" id="motion" aria-label="Toggle motion">✦ Motion: ON</button>
+<button class="top" id="top" aria-label="Back to top">↑</button><button class="sound" id="motion" aria-label="Toggle motion">✦ Motion: ON</button><button class="sound" id="scene-switch" aria-label="Change Pixel activity">↻ Pixel: Explore</button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
@@ -117,7 +128,8 @@ const foxStates=[
  ['PIXEL FOUND A SIGNAL','Jumping toward new ideas...','DISCOVERY MODE'],
  ['PIXEL IS CELEBRATING','Another project milestone!','MISSION ACCOMPLISHED']
 ];
-let lastFox=-1;function foxActivity(){const idx=Math.min(4,Math.floor(scrollY/Math.max(1,(document.documentElement.scrollHeight-innerHeight)/5)));if(idx!==lastFox){lastFox=idx;const a=foxStates[idx];document.getElementById('activity-title').textContent=a[0];document.getElementById('activity-desc').textContent=a[1];document.getElementById('fox-state').textContent=a[2];}}
+window.pixelMode=0;let lastFox=-1;function setFoxMode(idx){window.pixelMode=idx;const a=foxStates[idx];document.getElementById('activity-title').textContent=a[0];document.getElementById('activity-desc').textContent=a[1];document.getElementById('fox-state').textContent=a[2];document.getElementById('scene-switch').textContent='↻ Pixel: '+['Explore','Research','Code','Discover','Celebrate'][idx];}
+function foxActivity(){const idx=Math.min(4,Math.floor(scrollY/Math.max(1,(document.documentElement.scrollHeight-innerHeight)/5)));if(idx!==lastFox){lastFox=idx;setFoxMode(idx);}}
 addEventListener('scroll',foxActivity,{passive:true});foxActivity();
 const canvas=document.getElementById('particlefield'),ctx=canvas.getContext('2d');let particles=[];
 function resizeParticles(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);particles=Array.from({length:Math.min(95,Math.floor(innerWidth/12))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.35,v:Math.random()*.38+.08,a:Math.random()*.6+.15,p:Math.random()*6.28}));}
@@ -128,5 +140,80 @@ document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointer
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 let motion=true;document.getElementById('motion').addEventListener('click',()=>{motion=!motion;document.body.classList.toggle('still',!motion);document.getElementById('motion').textContent=motion?'✦ Motion: ON':'✦ Motion: OFF';document.querySelectorAll('*').forEach(el=>{if(el.animate)el.getAnimations().forEach(a=>motion?a.play():a.pause())})});
+document.getElementById('scene-switch').addEventListener('click',()=>{lastFox=-1;setFoxMode((window.pixelMode+1)%5);});
 if(matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',e=>{const stage=document.querySelector('.stage');const x=(e.clientX/innerWidth-.5)*10;const y=(e.clientY/innerHeight-.5)*-10;stage.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)'})}
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.getElementById('fox3d');
+try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(canvas.clientWidth||180,canvas.clientHeight||150,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,50);camera.position.set(0,2.2,6.9);camera.lookAt(0,1,0);
+ scene.add(new THREE.HemisphereLight(0xc9eaff,0x56311d,2.1));
+ const key=new THREE.DirectionalLight(0xffe2bd,3.2);key.position.set(-3,5,5);scene.add(key);
+ const rim=new THREE.PointLight(0x4bbcff,2.4,12);rim.position.set(3,2,2);scene.add(rim);
+ const fox=new THREE.Group();scene.add(fox);
+ const orange=new THREE.MeshStandardMaterial({color:0xe9853f,roughness:.72});
+ const bright=new THREE.MeshStandardMaterial({color:0xffb45e,roughness:.65});
+ const cream=new THREE.MeshStandardMaterial({color:0xffe5c4,roughness:.82});
+ const dark=new THREE.MeshStandardMaterial({color:0x19253b,roughness:.3});
+ const eyeMat=new THREE.MeshStandardMaterial({color:0x101a2a,roughness:.18});
+ const pink=new THREE.MeshStandardMaterial({color:0x9d4d48,roughness:.7});
+ function ball(parent,mat,pos,scale){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mat);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m}
+ function cone(parent,mat,pos,rad,height,rot){const m=new THREE.Mesh(new THREE.ConeGeometry(rad,height,24),mat);m.position.set(...pos);m.rotation.z=rot||0;parent.add(m);return m}
+ // fluffy body, chest and rump
+ ball(fox,orange,[0,.82,-.08],[.82,.55,1.12]);
+ ball(fox,cream,[0,.69,.72],[.48,.43,.47]);
+ ball(fox,bright,[0,.91,-.82],[.58,.5,.58]);
+ // neck and oversized fox head
+ const head=new THREE.Group();head.position.set(0,1.38,.64);fox.add(head);
+ ball(head,orange,[0,0,0],[.64,.59,.58]);
+ ball(head,cream,[0,-.28,.42],[.39,.25,.36]);
+ ball(head,cream,[0,-.17,.58],[.27,.18,.27]);
+ ball(head,dark,[0,-.13,.81],[.105,.075,.11]);
+ // expressive eyes, glints and brows
+ for(const side of [-1,1]){
+  ball(head,cream,[side*.285,.05,.47],[.13,.16,.07]);
+  ball(head,eyeMat,[side*.285,.04,.535],[.052,.085,.035]);
+  ball(head,new THREE.MeshBasicMaterial({color:0xffffff}),[side*.30,.075,.56],[.018,.025,.012]);
+  const ear=cone(head,orange,[side*.39,.61,-.015],.22,.68,side*-.12);
+  cone(head,pink,[side*.39,.59,.045],.105,.43,side*-.12);
+ }
+ // articulated tail with cream tip
+ const tail=new THREE.Group();tail.position.set(-.66,1.02,-.83);tail.rotation.x=-.2;fox.add(tail);
+ const tailBase=ball(tail,orange,[-.25,.02,-.3],[.32,.34,.72]);tailBase.rotation.x=-.55;
+ const tailTip=ball(tail,cream,[-.38,.08,-.82],[.25,.25,.34]);tailTip.rotation.x=-.5;
+ // four legs on pivot joints for an actual walk cycle
+ const legs=[];
+ for(const x of [-.48,.48])for(const z of [-.68,.65]){
+  const pivot=new THREE.Group();pivot.position.set(x,.57,z);fox.add(pivot);
+  const leg=ball(pivot,orange,[0,-.24,0],[.19,.39,.2]);
+  ball(pivot,cream,[0,-.48,.08],[.2,.12,.27]);
+  legs.push({pivot,phase:(x*z>0?0:Math.PI)});
+ }
+ // tiny animated collar tag
+ const collar=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,28),new THREE.MeshStandardMaterial({color:0xf2c86f,metalness:.6,roughness:.3}));
+ collar.position.set(0,1.14,.55);collar.rotation.x=Math.PI/2;fox.add(collar);
+ const floorRing=new THREE.Mesh(new THREE.TorusGeometry(1.15,.012,6,80),new THREE.MeshBasicMaterial({color:0x5dcaff,transparent:true,opacity:.48}));
+ floorRing.rotation.x=Math.PI/2;floorRing.position.y=.035;fox.add(floorRing);
+ fox.scale.setScalar(.94);
+ document.body.classList.add('webgl-ready');
+ function resize(){const w=canvas.clientWidth||180,h=canvas.clientHeight||150;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(canvas);
+ let t=0;function frame(){requestAnimationFrame(frame);if(document.body.classList.contains('still')||document.hidden)return;t+=.035;
+  const mode=window.pixelMode||0;
+  fox.position.y=mode===3?Math.abs(Math.sin(t*3))*.2:Math.sin(t*1.7)*.035;
+  fox.rotation.y=Math.sin(t*.55)*.09;
+  head.rotation.x=mode===1?Math.sin(t*2)*.11:mode===2?-.08:Math.sin(t*1.2)*.035;
+  tail.rotation.x=-.2+Math.sin(t*(mode===4?4:2.5))*.3;tail.rotation.z=Math.sin(t*2)*.24;
+  legs.forEach((l,i)=>{l.pivot.rotation.x=Math.sin(t*3.4+l.phase)*.48*(mode===0||mode===3?1:.45);});
+  if(mode===4)fox.rotation.z=Math.sin(t*5)*.07;
+  floorRing.rotation.z=t*.22;
+  renderer.render(scene,camera);
+ }frame();
+}catch(err){console.warn('3D companion fallback active:',err);}
+</script>
+</body></html>
