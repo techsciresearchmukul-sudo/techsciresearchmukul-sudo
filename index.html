@@ -170,6 +170,22 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
   .cine-grid{opacity:.32!important}
 }
 
+
+/* Mobile layout: keep the fox in its own bottom lane, away from content */
+@keyframes foxJourneyMobile{
+  0%{left:-160px;bottom:8px;transform:scaleX(1)}
+  28%{left:8vw;bottom:8px;transform:scaleX(1)}
+  48%{left:calc(100vw - 148px);bottom:8px;transform:scaleX(1)}
+  51%{left:calc(100vw - 148px);bottom:8px;transform:scaleX(-1)}
+  76%{left:8vw;bottom:8px;transform:scaleX(-1)}
+  100%{left:-160px;bottom:8px;transform:scaleX(-1)}
+}
+@media(max-width:600px){
+  #fox-companion{width:148px!important;height:124px!important;bottom:8px!important;animation:foxJourneyMobile 22s ease-in-out infinite!important}
+  .fox-hud{left:8px!important;bottom:140px!important}
+  .activity-toast{top:78px!important;right:8px!important;bottom:auto!important;max-width:142px!important}
+}
+
 </style>
 </head>
 <body>
