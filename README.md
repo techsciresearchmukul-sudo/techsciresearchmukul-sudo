@@ -1,6 +1,6 @@
 <!-- Premium animated GitHub profile for Mukul Tiwari -->
 
-<div align="center">
+<div align="center">\n\n<a href="https://techsciresearchmukul-sudo.github.io/techsciresearchmukul-sudo/"><img src="https://img.shields.io/badge/ENTER_MY_CINEMATIC_PORTFOLIO-Open_Website-167BD4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open cinematic portfolio website"/></a>\n
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:050816,35:102A56,70:145DA0,100:D4AF37&text=MUKUL%20TIWARI&fontColor=FFFFFF&fontSize=54&fontAlignY=38&desc=SEO%20%7C%20AEO%20%7C%20GEO%20%7C%20LLM%20SEO%20%7C%20AI%20AUTOMATION&descAlignY=60&descSize=16&animation=twinkling" width="100%" alt="Animated dark blue and gold profile banner"/>
 
