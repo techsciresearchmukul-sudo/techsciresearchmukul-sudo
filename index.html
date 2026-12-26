@@ -411,4 +411,27 @@ try{
  window.addEventListener('focus',resume);
 })();
 </script>
+
+<!-- FINAL ROOT VIDEO LAYER FIX -->
+<style id="root-video-layer-fix">
+html{background:#02040c!important}
+body,body.still{background:transparent!important;background-color:transparent!important}
+#cinematic-bg{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ object-fit:cover!important;object-position:center!important;
+ z-index:-1!important;opacity:1!important;display:block!important;
+ visibility:visible!important;pointer-events:none!important;
+}
+#cinematic-bg::-webkit-media-controls,
+#cinematic-bg::-webkit-media-controls-enclosure,
+#cinematic-bg::-webkit-media-controls-panel,
+#cinematic-bg::-webkit-media-controls-play-button{display:none!important;-webkit-appearance:none!important}
+#fox-gif{pointer-events:none!important}
+#fox-gif::-webkit-media-controls,
+#fox-gif::-webkit-media-controls-enclosure,
+#fox-gif::-webkit-media-controls-panel,
+#fox-gif::-webkit-media-controls-play-button{display:none!important;-webkit-appearance:none!important}
+</style>
+
 </body></html>
