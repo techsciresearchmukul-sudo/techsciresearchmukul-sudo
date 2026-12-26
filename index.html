@@ -196,8 +196,9 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
 /* FINAL VIDEO PLAYBACK FIX — videos stay visible and loop continuously */
 html,body{min-height:100%;background:transparent!important}
 body{background:transparent!important}
-#cinematic-bg{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;object-fit:cover!important;z-index:-2!important;opacity:.88!important;display:block!important;pointer-events:none!important;background:#02040c}
-.universe{z-index:-3!important;background:transparent!important}
+body{isolation:isolate!important;background:#02040c!important}
+#cinematic-bg{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;object-fit:cover!important;object-position:center!important;z-index:-1!important;opacity:1!important;display:block!important;visibility:visible!important;pointer-events:none!important;background:#02040c}
+.universe{z-index:-2!important;background:transparent!important}
 #fox-companion{position:fixed!important;z-index:90!important;width:190px!important;height:160px!important;left:-200px!important;bottom:18px!important;animation:foxJourneyVerified 22s linear infinite!important;overflow:visible!important;pointer-events:none!important}
 #fox-gif{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important;z-index:20!important;filter:drop-shadow(0 0 18px #43baff99)!important;animation:none!important}
 #fox3d,.fox-svg{display:none!important;opacity:0!important;visibility:hidden!important}
@@ -209,13 +210,13 @@ body.still #fox-companion{animation-play-state:running!important}
 </style>
 </head>
 <body>
-<video id="cinematic-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="background-15s.mov" type="video/quicktime"></video>
+<video id="cinematic-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="background-15s.mp4" type="video/mp4"></video>
 
 <div class="cine-loader" id="cine-loader"><div class="loader-core"><span>MT</span></div><div class="loader-caption">INITIALIZING DIGITAL UNIVERSE</div></div>
 <canvas id="particlefield"></canvas><div class="motion-ribbon"></div><div class="motion-ribbon r2"></div><div class="motion-ribbon r3"></div><div class="data-flare f1">SEARCH INTELLIGENCE / 01</div><div class="data-flare f2">AI DISCOVERY / 02</div><div class="data-flare f3">ORGANIC GROWTH / 03</div><div class="cine-grid"></div><div class="cine-progress" id="cine-progress"></div><div class="cine-cursor" id="cine-cursor"></div>
 <div class="floating-orb" style="top:24%;left:8%"></div><div class="floating-orb" style="top:67%;right:12%;animation-delay:-3s"></div>
 <div id="fox-companion" aria-label="Animated 3D fox companion">
-<div class="fox-aura"></div><video id="fox-gif" autoplay muted loop playsinline preload="auto" aria-label="Pixel animated companion"><source src="companion-10s.mov" type="video/quicktime"></video><canvas id="fox3d" aria-label="Interactive 3D fox animation"></canvas>
+<div class="fox-aura"></div><video id="fox-gif" autoplay muted loop playsinline preload="auto" aria-label="Pixel animated companion"><source src="companion-10s.mp4" type="video/mp4"></video><canvas id="fox3d" aria-label="Interactive 3D fox animation"></canvas>
 <svg class="fox-svg" viewBox="0 0 160 125" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0a0"/><stop offset=".42" stop-color="#e98c42"/><stop offset="1" stop-color="#8f3d27"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1d7"/><stop offset="1" stop-color="#d5a77b"/></linearGradient><linearGradient id="shineFox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <ellipse cx="80" cy="111" rx="49" ry="7" fill="#42aaff" opacity=".2"/>
@@ -349,5 +350,34 @@ try{
   renderer.render(scene,camera);
  }frame();
 }catch(err){console.warn('3D companion fallback active:',err);}
+</script>
+
+<style id="continuous-video-playback-fix">
+#cinematic-bg,#fox-gif{display:block!important;visibility:visible!important;pointer-events:none!important}
+#cinematic-bg{opacity:1!important;z-index:-1!important}
+#fox-gif{opacity:1!important;z-index:20!important}
+#cinematic-bg::-webkit-media-controls,
+#cinematic-bg::-webkit-media-controls-enclosure,
+#fox-gif::-webkit-media-controls,
+#fox-gif::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none!important}
+</style>
+<script>
+(()=> {
+ const videos=[document.getElementById('cinematic-bg'),document.getElementById('fox-gif')].filter(Boolean);
+ const keepPlaying=video=>{
+   video.muted=true; video.defaultMuted=true; video.loop=true; video.autoplay=true; video.controls=false; video.playsInline=true;
+   video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+   video.removeAttribute('controls');
+   const start=()=>{if(video.paused){const p=video.play();if(p&&p.catch)p.catch(()=>{});}};
+   ['loadedmetadata','loadeddata','canplay','canplaythrough','playing'].forEach(event=>video.addEventListener(event,start));
+   video.addEventListener('pause',()=>{if(!document.hidden)start();});
+   start();
+ };
+ videos.forEach(keepPlaying);
+ const resume=()=>videos.forEach(v=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});}});
+ document.addEventListener('visibilitychange',resume);
+ window.addEventListener('pageshow',resume);
+ window.addEventListener('focus',resume);
+})();
 </script>
 </body></html>
