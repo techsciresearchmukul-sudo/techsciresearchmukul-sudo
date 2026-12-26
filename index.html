@@ -232,7 +232,7 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
 <section class="section" id="expertise"><div class="wrap reveal"><div class="sectionhead"><small>02 / CORE EXPERTISE</small><h2>What I bring to the table.</h2><p>From technical foundations to AI-era search visibility — a connected approach to digital growth.</p></div><div class="grid"><article class="card"><div class="ico">⌘</div><h3>Technical SEO</h3><p>Crawlability, indexation, site architecture, Core Web Vitals and technical audits.</p></article><article class="card"><div class="ico">◎</div><h3>AEO & GEO</h3><p>Entity optimization, semantic relevance and visibility across AI-powered discovery.</p></article><article class="card"><div class="ico">✧</div><h3>LLM SEO</h3><p>Structuring useful, authoritative content for the evolving search ecosystem.</p></article><article class="card"><div class="ico">↗</div><h3>Content Strategy</h3><p>Search intent, topical depth, keyword mapping and conversion-focused content.</p></article><article class="card"><div class="ico">⌁</div><h3>Analytics</h3><p>GA4, Google Search Console, SEMrush and Ahrefs for performance insights.</p></article><article class="card"><div class="ico">⚙</div><h3>AI Automation</h3><p>Python, APIs and GitHub Actions to streamline repeatable digital workflows.</p></article></div><div class="tags" style="margin-top:28px"><span class="tag">Google Analytics 4</span><span class="tag">Search Console</span><span class="tag">SEMrush</span><span class="tag">Ahrefs</span><span class="tag">WordPress</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">APIs</span></div></div></section>
 <section class="section" id="projects"><div class="wrap reveal"><div class="sectionhead"><small>03 / SELECTED BUILDS</small><h2>Ideas turned into projects.</h2><p>Exploring automation, market intelligence and publishing systems through practical builds.</p></div><div class="grid"><article class="card project"><div class="ico">◈</div><h3>Market Research Reports</h3><p>SEO-focused market research content and publishing workflows.</p><a href="https://github.com/techsciresearchmukul-sudo/Market-Research-Reports" target="_blank" rel="noreferrer">View repository ↗</a></article><article class="card project"><div class="ico">⬡</div><h3>Market Research LLM</h3><p>Concept for crawling report pages and extracting market intelligence such as size, CAGR and key players.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">⟳</div><h3>Automated Publishing</h3><p>GitHub Actions-powered publishing experiments and content automation.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">▤</div><h3>Chemicals Market Reports</h3><p>Market research publishing projects focused on the chemicals sector.</p><a href="https://github.com/techsciresearchmukul-sudo/Chemicals-Market-Research-Reports" target="_blank" rel="noreferrer">View repository ↗</a></article><article class="card project"><div class="ico">⌘</div><h3>SEO Experiments</h3><p>Practical explorations across technical SEO, search visibility and structured content.</p><a href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Explore GitHub ↗</a></article><article class="card project"><div class="ico">✦</div><h3>More in the Lab</h3><p>New ideas, experiments and tools are continuously being developed.</p><a href="https://github.com/techsciresearchmukul-sudo?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></article></div></div></section>
 <section class="section" id="contact"><div class="wrap reveal"><div class="contact"><div class="eyebrow">04 / LET'S CONNECT</div><h2>Have a growth challenge?</h2><p>Let's connect and explore what's possible with search, AI and automation.</p><div class="actions" style="justify-content:center"><a class="primary" href="https://www.linkedin.com/in/mukul-tiwari-alwar-raj/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a class="ghost" href="https://github.com/techsciresearchmukul-sudo" target="_blank" rel="noreferrer">Follow on GitHub ↗</a></div></div></div></section>
-</main><footer class="footer"><div class="footer-featured-video"><h3>Featured Video</h3><video controls muted playsinline preload="metadata"><source src="background-15s.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><p>© <span id="year"></span> Mukul Tiwari · Designed for the next era of search.</p></footer>
+</main><footer class="footer"><div class="footer-featured-video" aria-label="Featured background motion"><video id="footer-motion-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Featured cinematic video"><source src="background-15s.mp4" type="video/mp4"></video></div><p>© <span id="year"></span> Mukul Tiwari · Designed for the next era of search.</p></footer>
 <button class="top" id="top" aria-label="Back to top">↑</button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -336,5 +336,49 @@ try{
   renderer.render(scene,camera);
  }frame();
 }catch(err){console.warn('3D companion fallback active:',err);}
+</script>
+
+<style id="integrated-footer-motion">
+.footer-featured-video{
+ width:min(100% - 32px,1120px)!important;
+ margin:26px auto 12px!important;padding:0!important;
+ border:0!important;border-radius:22px!important;
+ background:transparent!important;overflow:hidden!important;
+ position:relative!important;isolation:isolate!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.24)!important;
+}
+.footer-featured-video:before,.footer-featured-video:after{
+ content:"";position:absolute;left:0;right:0;height:18%;
+ z-index:2;pointer-events:none;
+}
+.footer-featured-video:before{top:0;background:linear-gradient(to bottom,var(--bg,#050816),transparent)}
+.footer-featured-video:after{bottom:0;background:linear-gradient(to top,var(--bg,#050816),transparent)}
+.footer-featured-video video{
+ display:block!important;width:100%!important;height:clamp(190px,32vw,420px)!important;
+ max-height:none!important;object-fit:cover!important;object-position:center!important;
+ border:0!important;border-radius:22px!important;background:transparent!important;
+ pointer-events:none!important;
+}
+@media(max-width:600px){
+ .footer-featured-video{width:100%!important;margin:20px auto 8px!important;border-radius:14px!important}
+ .footer-featured-video video{height:210px!important;border-radius:14px!important;object-fit:cover!important}
+}
+#footer-motion-video::-webkit-media-controls,
+#footer-motion-video::-webkit-media-controls-enclosure,
+#footer-motion-video::-webkit-media-controls-panel,
+#footer-motion-video::-webkit-media-controls-play-button{display:none!important;-webkit-appearance:none!important}
+</style>
+<script>
+(()=>{const v=document.getElementById('footer-motion-video');if(!v)return;
+ v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.controls=false;
+ ['muted','autoplay','loop','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(a=>v.setAttribute(a,''));
+ v.removeAttribute('controls');
+ const play=()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});}};
+ ['loadedmetadata','loadeddata','canplay','canplaythrough'].forEach(e=>v.addEventListener(e,play));
+ v.addEventListener('pause',()=>{if(!document.hidden)play();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)play();});
+ window.addEventListener('pageshow',play);window.addEventListener('focus',play);
+ play();
+})();
 </script>
 </body></html>
