@@ -192,6 +192,20 @@ body.still #fox-companion,body.still .cine-grid,body.still .floating-orb{animati
 #fox-gif{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;opacity:1!important;mix-blend-mode:normal!important;z-index:7!important;border-radius:18px}
 #fox3d,.fox-svg{opacity:0!important;pointer-events:none!important}
 @media(max-width:600px){#cinematic-bg{object-position:center;opacity:.25}#fox-gif{object-fit:contain!important}}
+
+/* FINAL VIDEO PLAYBACK FIX — videos stay visible and loop continuously */
+html,body{min-height:100%;background:transparent!important}
+body{background:transparent!important}
+#cinematic-bg{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;object-fit:cover!important;z-index:-2!important;opacity:.88!important;display:block!important;pointer-events:none!important;background:#02040c}
+.universe{z-index:-3!important;background:transparent!important}
+#fox-companion{position:fixed!important;z-index:90!important;width:190px!important;height:160px!important;left:-200px!important;bottom:18px!important;animation:foxJourneyVerified 22s linear infinite!important;overflow:visible!important;pointer-events:none!important}
+#fox-gif{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important;z-index:20!important;filter:drop-shadow(0 0 18px #43baff99)!important;animation:none!important}
+#fox3d,.fox-svg{display:none!important;opacity:0!important;visibility:hidden!important}
+body.still #fox-gif{display:block!important;visibility:visible!important;opacity:1!important}
+body.still #fox-companion{animation-play-state:running!important}
+#motion,#scene-switch,.sound{display:none!important}
+@keyframes foxJourneyVerified{0%{left:-200px;bottom:18px;transform:scaleX(1)}24%{left:calc(100vw - 190px);bottom:18px;transform:scaleX(1)}27%{left:calc(100vw - 190px);bottom:18px;transform:scaleX(-1)}50%{left:calc(100vw - 190px);bottom:34vh;transform:scaleX(-1)}74%{left:12vw;bottom:34vh;transform:scaleX(-1)}77%{left:12vw;bottom:34vh;transform:scaleX(1)}100%{left:-200px;bottom:18px;transform:scaleX(1)}}
+@media(max-width:600px){#cinematic-bg{opacity:.82!important;object-position:center!important}#fox-companion{width:142px!important;height:120px!important;bottom:10px!important;animation:foxJourneyVerified 24s linear infinite!important}}
 </style>
 </head>
 <body>
